@@ -107,6 +107,18 @@ These are proposed next steps; they have not yet been performed as part of this 
 
 These are selected starting references, not an exhaustive bibliography. Please consult the linked records for full bibliographic details and interpretation.
 
+## Computational biology extension
+
+A proposed computational research plan and a reproducible analysis starter have been added as separate documents. The analysis starter uses public GEO expression data and clearly distinguishes the available PCOS-versus-control comparison from the insulin-resistance subgroup question.
+
+- [Computational research plan](docs/computational-research-plan.md)
+- [Biomarker research matrix](docs/biomarker-research-matrix.md)
+- [Literature review methodology](docs/research-methodology.md)
+- [Computational analysis guide](analysis/README.md)
+- [R analysis script](analysis/pcos_insulin_resistance_analysis.R)
+
+**Status:** The R script is prepared but has not yet been executed. No computational results are claimed.
+
 ## Researcher
 
 **Inaaya Fatima**  

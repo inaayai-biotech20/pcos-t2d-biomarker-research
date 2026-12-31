@@ -182,6 +182,29 @@ The following peer-reviewed publications provide background for this research:
 
 *References are included for academic reading and further investigation. Individual findings should be interpreted in the context of each study's population and limitations.*
 
+## 13. Biological Pathway: PCOS and Type 2 Diabetes
+
+```mermaid
+flowchart TD
+    A[Genetic and Environmental Factors]
+    B[Insulin Resistance]
+    C[Increased Insulin Levels]
+    D[Altered Ovarian Hormonal Regulation]
+    E[PCOS-related Features]
+    F[Impaired Glucose Regulation]
+    G[Increased Type 2 Diabetes Risk]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    B --> F
+    F --> G
+```
+
+*Conceptual illustration of shared metabolic mechanisms.*
+
+
 
 
 

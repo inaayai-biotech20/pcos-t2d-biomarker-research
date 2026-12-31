@@ -1,211 +1,119 @@
-# pcos-t2d-biomarker-research
-Exploring genetic and metabolic biomarkers for early detection and risk assessment of PCOS and Type 2 Diabetes.
-
 # PCOS and Type 2 Diabetes: Exploring Genetic and Metabolic Biomarkers for Early Detection
 
 **Researcher:** Inaaya Fatima  
-**Background:** B.Sc. Genetics and Biotechnology  
-**Research Area:** Molecular Biology | Human Genetics | Computational Biology
+**Academic background:** B.Sc. Genetics and Biotechnology  
+**Project type:** Undergraduate literature review  
+**Research areas:** Human genetics · Metabolic disease · Biomarker research
 
 ---
 
-## 1. Introduction
+## Project overview
 
-Polycystic Ovary Syndrome (PCOS) and Type 2 Diabetes (T2D) are complex metabolic conditions that share important biological mechanisms, particularly insulin resistance.
+Polycystic ovary syndrome (PCOS) and type 2 diabetes (T2D) are distinct conditions that can share biological pathways, particularly insulin resistance and altered insulin signalling. This literature-based project explores genetic, hormonal and metabolic biomarkers reported in research on these conditions, with an emphasis on how combined biomarker information may contribute to earlier risk assessment.
 
-Early identification of metabolic changes may help improve our understanding of disease risk and progression.
+**Scope:** This is a literature review and conceptual research project. It does not present a clinically validated diagnostic test, a trained prediction model, or newly generated experimental data.
 
-This research explores the potential role of genetic, hormonal and metabolic biomarkers in understanding the relationship between PCOS and Type 2 Diabetes.
+## Abstract
 
-## 2. Research Objectives
+Insulin resistance is an important feature in the pathophysiology of both PCOS and T2D. Genetic variation in insulin-signalling pathways, together with changes in glucose regulation and reproductive hormones, may help explain part of the relationship between these conditions. This review examines selected genetic candidates, including **IRS1** and **INSR**, alongside metabolic and hormonal measures such as glucose, insulin and anti-Müllerian hormone (AMH). It also considers emerging saliva-based indicators while recognising that their clinical utility requires further validation. The aim is to map the available evidence and outline a possible framework for future personalised risk research.
 
-- Explore the biological relationship between PCOS and Type 2 Diabetes.
-- Identify genetic markers associated with insulin resistance.
-- Investigate blood-based and saliva-based biomarkers.
-- Understand the role of hormonal and metabolic changes.
-- Explore the potential of biomarker-based approaches for early risk identification.
+## Research questions
 
-## 3. Genetic Biomarkers
+1. Which insulin-signalling genes and genetic variants have been investigated in relation to PCOS and insulin resistance?
+2. What metabolic and hormonal biomarkers are commonly studied in PCOS and T2D?
+3. What evidence exists for saliva-based indicators, and what are their current limitations?
+4. How might genetic and biochemical information be combined in future research?
 
-The research explores selected genetic markers associated with insulin signalling and metabolic regulation.
+## Objectives
 
-| Gene / Marker | Research Interest |
-|---|---|
-| IRS1 | Insulin signalling |
-| INSR | Insulin receptor function |
-| rs2059806 | Genetic variation and metabolic research |
+- Review shared metabolic mechanisms reported in PCOS and T2D, especially insulin resistance.
+- Examine selected genes and variants involved in insulin signalling.
+- Summarise reported blood-based, hormonal and saliva-based biomarkers.
+- Identify evidence gaps that future integrated risk-assessment research would need to address.
 
-## 4. Metabolic and Hormonal Biomarkers
+## Biomarker evidence map
 
-The following biomarkers are explored in the literature:
+| Area | Examples considered | Research relevance |
+|---|---|---|
+| Insulin signalling | **IRS1**, **INSR** | Genes involved in insulin signalling and metabolic regulation. |
+| Genetic variation | **rs2059806** and variants reported in insulin-related pathways | Candidate variants investigated in published PCOS or metabolic research; associations need replication. |
+| Glycaemic measures | Glucose, insulin and insulin-resistance indicators | Help characterise glucose regulation and metabolic status. |
+| Reproductive hormones | AMH and related hormonal measures | May contribute to PCOS assessment, but are not standalone indicators of T2D. |
+| Saliva-based candidates | Salivary glucose, amylase and reported oral microbial signatures | Emerging research area; methods and clinical relevance require further evaluation. |
 
-- Insulin
-- Blood glucose
-- Insulin resistance indicators
-- Anti-Müllerian Hormone (AMH)
-- Salivary glucose
-- Salivary amylase
-- Potential salivary microbial signatures
+**Interpretation note:** These markers do not have equivalent evidence or clinical roles. A candidate gene association is not a diagnosis, and a biomarker discussed in a paper is not automatically a validated screening test.
 
-These markers are investigated for their relevance to metabolic and hormonal changes associated with PCOS and Type 2 Diabetes.
+## Literature review methodology
 
-## 5. Research Methodology
+- **Study design:** Narrative literature review.
+- **Sources consulted:** PubMed, NCBI resources, ScienceDirect and Google Scholar.
+- **Publication period considered:** 2016–2026.
+- **Screening reported in the undergraduate project:** More than 60 records screened and more than 35 selected for closer review.
+- **Selection focus:** PCOS, T2D, insulin resistance, insulin-signalling genetics, hormonal/metabolic biomarkers and saliva-based indicators.
 
-This project follows a scientific literature review approach.
+This was a literature-based academic project, not a registered systematic review or meta-analysis. The screening figures are project-reported counts and should not be interpreted as a PRISMA-compliant study flow.
 
-Research resources include:
+## Conceptual biological relationship
 
-- PubMed
-- NCBI
-- ScienceDirect
-- Google Scholar
-
-The review focuses on scientific publications from 2016–2026.
-
-More than 60 research papers were screened, with over 35 selected for detailed review.
-
-The collected literature was examined to identify relevant biomarkers, biological mechanisms and potential research gaps.
-
-## 6. Research Significance
-
-Understanding the shared molecular pathways of PCOS and Type 2 Diabetes may contribute to improved research into early metabolic risk identification.
-
-Combining genetic information with metabolic biomarkers could offer useful directions for future personalized healthcare research.
-
-## 7. Future Research Directions
-
-- Explore publicly available biological datasets.
-- Learn Python for biological data analysis.
-- Investigate gene and biomarker associations.
-- Explore bioinformatics approaches to metabolic disease research.
-- Study the potential applications of AI in computational biology.
-
-## 8. Project Status
-
-Academic literature-based research project.
-
-No clinical diagnostic model or experimentally validated prediction system is claimed.
-
-## 9. Researcher
-
-**Inaaya Fatima**
-
-B.Sc. Genetics and Biotechnology
-
-Research Interests:
-- Computational Biology
-- Human Genetics
-- Molecular Biomarkers
-- Bioinformatics
-- AI in Healthcare
-
----
-
-*This repository documents an academic research project and its future computational biology directions.*
-
-
-## 10. Biomarker Analysis: Genetic and Metabolic Markers
-
-This section explores selected biomarkers relevant to insulin signalling, hormonal regulation and metabolic health in PCOS and Type 2 Diabetes.
-
-### 10.1 Genetic Markers
-
-| Marker | Biological Relevance |
-|---|---|
-| IRS1 | Involved in insulin signalling pathways |
-| INSR | Encodes the insulin receptor |
-| rs2059806 | Genetic variant explored in metabolic research |
-
-### 10.2 Metabolic Biomarkers
-
-**Insulin:** Plays a central role in glucose regulation. Altered insulin sensitivity is an important research area in PCOS and Type 2 Diabetes.
-
-**Glucose:** Blood glucose measurements help assess glucose regulation and metabolic health.
-
-**Insulin Resistance:** Reduced responsiveness to insulin is a shared biological feature investigated in both conditions.
-
-### 10.3 Hormonal Biomarker
-
-**Anti-Müllerian Hormone (AMH):** A hormone associated with ovarian follicular activity and investigated in PCOS research.
-
-### 10.4 Salivary Biomarkers
-
-Potential non-invasive biomarkers explored in the literature include:
-
-- Salivary glucose
-- Salivary amylase
-- Salivary microbial signatures
-
-These markers require further research to establish their clinical usefulness.
-
-### 10.5 Research Perspective
-
-Combining genetic, hormonal and metabolic information may help researchers better understand the biological relationship between PCOS and Type 2 Diabetes.
-
-The biomarkers discussed here are research candidates and should not be interpreted as an independently validated diagnostic panel.
-
----
-
-## 11. Research Limitations
-
-- Findings depend on the quality and availability of published studies.
-- Biomarker associations do not establish causation.
-- Individual biomarkers may have limitations in clinical interpretation.
-- Further experimental and computational validation is required.
-
-## 12. Selected Scientific References
-
-The following peer-reviewed publications provide background for this research:
-
-1. Liu Q et al. (2022). A genome-wide cross-trait analysis identifies shared loci and causal relationships of type 2 diabetes and glycaemic traits with polycystic ovary syndrome.
-   - Journal: Diabetologia
-   - PMID: 35771237
-   - https://pubmed.ncbi.nlm.nih.gov/35771237/
-
-2. Walford H et al. (2024). Biomarkers to inform the management of polycystic ovary syndrome: A review of systematic reviews.
-   - Journal: Clinical Endocrinology
-   - DOI: 10.1111/cen.15101
-   - https://pubmed.ncbi.nlm.nih.gov/39155620/
-
-3. Associations of insulin receptor and insulin receptor substrates genetic polymorphisms with polycystic ovary syndrome (2016).
-   - PMID: 27098445
-   - https://pubmed.ncbi.nlm.nih.gov/27098445/
-
-4. Pathophysiologic Mechanisms of Insulin Secretion and Signaling-Related Genes in Etiology of Polycystic Ovary Syndrome (2021).
-   - PMID: 34949963
-   - https://pubmed.ncbi.nlm.nih.gov/34949963/
-
-5. Biomarkers in Polycystic Ovary Syndrome (2023).
-   - https://pmc.ncbi.nlm.nih.gov/articles/PMC10569288/
-
----
-
-*References are included for academic reading and further investigation. Individual findings should be interpreted in the context of each study's population and limitations.*
-
-## 13. Biological Pathway: PCOS and Type 2 Diabetes
+The diagram summarises a proposed relationship discussed in the literature. It is a simplified conceptual map, not proof that every pathway occurs in every individual.
 
 ```mermaid
 flowchart TD
-    A[Genetic and Environmental Factors]
-    B[Insulin Resistance]
-    C[Increased Insulin Levels]
-    D[Altered Ovarian Hormonal Regulation]
-    E[PCOS-related Features]
-    F[Impaired Glucose Regulation]
-    G[Increased Type 2 Diabetes Risk]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    B --> F
-    F --> G
+    A[Genetic and environmental influences] --> B[Altered insulin signalling]
+    B --> C[Insulin resistance]
+    C --> D[Compensatory changes in insulin]
+    D --> E[Metabolic and hormonal changes]
+    E --> F[PCOS-related features in some individuals]
+    C --> G[Impaired glucose regulation]
+    G --> H[Increased risk of developing T2D]
+    I[Genetic, hormonal and biochemical biomarkers] -. may help characterise .-> C
 ```
 
-*Conceptual illustration of shared metabolic mechanisms.*
+## Key observations
 
+- Insulin resistance is a biologically relevant point of overlap between PCOS and T2D.
+- Genes involved in insulin signalling are candidates for studying inherited contributions, but associations can vary across populations and study designs.
+- Glucose and insulin measurements provide information about metabolic regulation; interpretation depends on clinical context and testing method.
+- AMH is relevant to aspects of PCOS assessment, but should not be treated as a standalone measure of diabetes risk.
+- Saliva-based biomarkers are an interesting research direction, although standardisation and clinical validation remain important challenges.
 
+## Limitations
 
+- The project synthesises published literature; it does not include patient recruitment, sample collection or wet-lab experiments.
+- No original genomic dataset was analysed.
+- No machine-learning model, diagnostic algorithm or predictive performance evaluation was developed.
+- Findings may differ across studies because of population characteristics, sample handling, assay methods and study design.
+- The proposed combination of biomarkers requires prospective validation before any clinical application.
 
+## Future computational research directions
 
+A future extension could investigate how public, appropriately annotated datasets might be used to explore relationships among genetic variation and metabolic traits. Possible steps include:
 
+1. Identify suitable public datasets and document inclusion criteria.
+2. Review data quality, population characteristics and phenotype definitions.
+3. Explore associations between selected insulin-signalling genes and relevant metabolic traits.
+4. Compare candidate features using transparent statistical methods.
+5. Validate findings in independent datasets and report limitations clearly.
+
+These are proposed next steps; they have not yet been performed as part of this project.
+
+## Selected references
+
+1. Liu Q. et al. (2022). [PubMed record: PMID 35771237](https://pubmed.ncbi.nlm.nih.gov/35771237/).
+2. Walford H. et al. (2024). *Clinical Endocrinology*. [PubMed record: PMID 39155620](https://pubmed.ncbi.nlm.nih.gov/39155620/).
+3. *Associations of insulin receptor and insulin receptor substrates genetic polymorphisms with PCOS* (2016). [PubMed: PMID 27098445](https://pubmed.ncbi.nlm.nih.gov/27098445/).
+4. *Pathophysiologic Mechanisms of Insulin Secretion and Signaling-Related Genes in Etiology of PCOS* (2021). [PubMed: PMID 34949963](https://pubmed.ncbi.nlm.nih.gov/34949963/).
+5. *Biomarkers in PCOS* (2023). [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC10569288/).
+
+These are selected starting references, not an exhaustive bibliography. Please consult the linked records for full bibliographic details and interpretation.
+
+## Researcher
+
+**Inaaya Fatima**  
+B.Sc. Genetics and Biotechnology
+
+**Research interests:** Computational biology, human genetics, molecular mechanisms of metabolic disorders, biomarker discovery and personalised health research.
+
+---
+
+*Academic project portfolio. Literature synthesis and proposed future directions are distinguished from completed experimental or computational work.*

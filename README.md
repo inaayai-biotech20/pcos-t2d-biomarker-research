@@ -153,4 +153,36 @@ The biomarkers discussed here are research candidates and should not be interpre
 - Individual biomarkers may have limitations in clinical interpretation.
 - Further experimental and computational validation is required.
 
+## 12. Selected Scientific References
+
+The following peer-reviewed publications provide background for this research:
+
+1. Liu Q et al. (2022). A genome-wide cross-trait analysis identifies shared loci and causal relationships of type 2 diabetes and glycaemic traits with polycystic ovary syndrome.
+   - Journal: Diabetologia
+   - PMID: 35771237
+   - https://pubmed.ncbi.nlm.nih.gov/35771237/
+
+2. Walford H et al. (2024). Biomarkers to inform the management of polycystic ovary syndrome: A review of systematic reviews.
+   - Journal: Clinical Endocrinology
+   - DOI: 10.1111/cen.15101
+   - https://pubmed.ncbi.nlm.nih.gov/39155620/
+
+3. Associations of insulin receptor and insulin receptor substrates genetic polymorphisms with polycystic ovary syndrome (2016).
+   - PMID: 27098445
+   - https://pubmed.ncbi.nlm.nih.gov/27098445/
+
+4. Pathophysiologic Mechanisms of Insulin Secretion and Signaling-Related Genes in Etiology of Polycystic Ovary Syndrome (2021).
+   - PMID: 34949963
+   - https://pubmed.ncbi.nlm.nih.gov/34949963/
+
+5. Biomarkers in Polycystic Ovary Syndrome (2023).
+   - https://pmc.ncbi.nlm.nih.gov/articles/PMC10569288/
+
+---
+
+*References are included for academic reading and further investigation. Individual findings should be interpreted in the context of each study's population and limitations.*
+
+
+
+
 

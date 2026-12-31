@@ -1,16 +1,23 @@
-# PCOS / insulin-resistance exploratory expression analysis
-# Dataset: GSE34526 (NCBI Gene Expression Omnibus)
-# This script is a reproducible analysis template. It downloads public GEO data,
-# prints sample metadata, and requires explicit group labels before statistical testing.
+# Exploratory gene-expression analysis of PCOS granulosa cells
+# Public dataset: GSE34526 (NCBI Gene Expression Omnibus)
 #
-# Run in R / RStudio. Install packages once:
+# Important correction in scope:
+# GEO lists 3 normal and 7 PCOS samples. The public sample labels do not,
+# by themselves, provide a verified PCOS-with-insulin-resistance versus
+# PCOS-without-insulin-resistance grouping. This script therefore compares
+# PCOS samples with normal controls only. It must not be described as an
+# insulin-resistance subgroup analysis.
+#
+# Install packages once:
 # if (!requireNamespace("BiocManager", quietly=TRUE)) install.packages("BiocManager")
-# BiocManager::install(c("GEOquery", "limma"))
+# BiocManager::install(c("GEOquery", "limma", "hgu133plus2.db", "AnnotationDbi"))
 # install.packages(c("ggplot2", "dplyr", "tibble"))
 
 suppressPackageStartupMessages({
   library(GEOquery)
   library(limma)
+  library(hgu133plus2.db)
+  library(AnnotationDbi)
   library(ggplot2)
   library(dplyr)
   library(tibble)
@@ -18,7 +25,7 @@ suppressPackageStartupMessages({
 
 dir.create("analysis/results", recursive = TRUE, showWarnings = FALSE)
 
-# 1. Download processed expression data and metadata from GEO.
+# 1. Download the processed GEO expression matrix and sample metadata.
 gse_list <- getGEO("GSE34526", GSEMatrix = TRUE, getGPL = FALSE)
 if (length(gse_list) < 1) stop("No GEO expression matrix was returned.")
 eset <- gse_list[[1]]
@@ -26,45 +33,42 @@ expr <- exprs(eset)
 pheno <- pData(eset)
 
 write.csv(pheno, "analysis/results/GSE34526_sample_metadata.csv", row.names = TRUE)
-cat("\nSample metadata saved. Review these columns before proceeding:\n")
-print(pheno[, intersect(c("title", "source_name_ch1", "characteristics_ch1"), colnames(pheno)), drop = FALSE])
 
-# 2. Define groups only after checking the metadata above.
-# The study includes granulosa-cell samples in a PCOS / insulin-resistance context.
-# Do NOT guess sample labels. Edit this named vector using the exact sample titles
-# and group descriptions in the downloaded metadata.
-#
-# Example format only (replace placeholders with verified GSM accessions):
-# group_by_sample <- c("GSMxxxxxx" = "PCOS_IR",
-#                      "GSMyyyyyy" = "PCOS_no_IR")
-#
-# The analysis below is intentionally stopped until the mapping is supplied.
-group_by_sample <- c()
+# 2. Define groups from the GEO sample records:
+# GSM850527-GSM850529: normal granulosa-cell samples (n=3)
+# GSM850530-GSM850536: PCOS granulosa-cell samples (n=7)
+# Confirm these accessions against the GEO series page before interpreting.
+group_by_sample <- c(
+  GSM850527 = "Normal",
+  GSM850528 = "Normal",
+  GSM850529 = "Normal",
+  GSM850530 = "PCOS",
+  GSM850531 = "PCOS",
+  GSM850532 = "PCOS",
+  GSM850533 = "PCOS",
+  GSM850534 = "PCOS",
+  GSM850535 = "PCOS",
+  GSM850536 = "PCOS"
+)
 
-if (length(group_by_sample) == 0) {
-  message("\nSTOPPED SAFELY: inspect analysis/results/GSE34526_sample_metadata.csv,")
-  message("then fill group_by_sample with verified sample accessions and groups.")
-  message("No differential-expression test has been run.")
-  quit(save = "no", status = 0)
+missing_samples <- setdiff(names(group_by_sample), colnames(expr))
+if (length(missing_samples) > 0) {
+  stop(paste("These expected GSM samples are missing from expression matrix:",
+             paste(missing_samples, collapse = ", ")))
 }
 
-if (!all(names(group_by_sample) %in% colnames(expr))) {
-  stop("Every name in group_by_sample must match an expression-matrix sample column.")
-}
-if (!all(group_by_sample %in% c("PCOS_IR", "PCOS_no_IR"))) {
-  stop("Group labels must be PCOS_IR or PCOS_no_IR.")
-}
-if (length(unique(group_by_sample)) != 2) {
-  stop("Both comparison groups must be represented.")
-}
+expr_sub <- expr[, names(group_by_sample), drop = FALSE]
+group <- factor(group_by_sample[colnames(expr_sub)], levels = c("Normal", "PCOS"))
+stopifnot(length(group) == ncol(expr_sub), !anyNA(group))
 
-# 3. Subset and align samples.
-sample_ids <- names(group_by_sample)
-expr_sub <- expr[, sample_ids, drop = FALSE]
-group <- factor(group_by_sample[sample_ids], levels = c("PCOS_no_IR", "PCOS_IR"))
-stopifnot(identical(colnames(expr_sub), names(group_by_sample)))
+# Save the exact group mapping used.
+sample_groups <- data.frame(
+  sample = colnames(expr_sub),
+  group = as.character(group)
+)
+write.csv(sample_groups, "analysis/results/sample_group_mapping.csv", row.names = FALSE)
 
-# 4. Exploratory PCA.
+# 3. Exploratory PCA. This is descriptive and not a hypothesis test.
 pca <- prcomp(t(expr_sub), scale. = TRUE)
 pca_df <- data.frame(
   sample = rownames(pca$x),
@@ -75,30 +79,38 @@ pca_df <- data.frame(
 p <- ggplot(pca_df, aes(PC1, PC2, colour = group, label = sample)) +
   geom_point(size = 3) +
   labs(title = "GSE34526: exploratory PCA",
-       subtitle = "Granulosa-cell expression profiles; group labels must be verified",
+       subtitle = "Normal (n=3) vs PCOS (n=7) granulosa-cell samples",
        colour = "Group") +
   theme_minimal()
 ggsave("analysis/results/GSE34526_PCA.png", p, width = 7, height = 5, dpi = 300)
 
-# 5. Differential expression with limma.
-# GEO series matrices generally contain processed expression values. For an
-# Affymetrix array, use the processed values as supplied; do not apply count-based
-# RNA-seq methods to microarray intensity data.
+# 4. Differential expression using limma on the processed RMA expression matrix.
+# The study provides processed Affymetrix microarray expression values.
 design <- model.matrix(~ 0 + group)
 colnames(design) <- levels(group)
 fit <- lmFit(expr_sub, design)
-contrast <- makeContrasts(PCOS_IR - PCOS_no_IR, levels = design)
+contrast <- makeContrasts(PCOS - Normal, levels = design)
 fit2 <- eBayes(contrasts.fit(fit, contrast))
 de <- topTable(fit2, number = Inf, adjust.method = "BH", sort.by = "P")
 de <- rownames_to_column(de, var = "probe_id")
-write.csv(de, "analysis/results/GSE34526_limma_results.csv", row.names = FALSE)
+write.csv(de, "analysis/results/GSE34526_limma_all_probes.csv", row.names = FALSE)
 
-# 6. Candidate insulin-pathway probe review.
-# Probe IDs must be mapped to gene symbols using the platform annotation.
-# Do not assume probe IDs are gene symbols. Download/verify GPL570 annotation
-# and document the mapping version before interpreting IRS1 or INSR.
-candidate_probes <- de %>% filter(grepl("^(IRS1|INSR)$", probe_id, ignore.case = TRUE))
-write.csv(candidate_probes, "analysis/results/candidate_probe_rows.csv", row.names = FALSE)
+# 5. Map Affymetrix probe IDs to gene symbols before candidate-gene interpretation.
+probe_map <- AnnotationDbi::select(
+  hgu133plus2.db,
+  keys = unique(de$probe_id),
+  keytype = "PROBEID",
+  columns = c("SYMBOL", "GENENAME")
+)
+de_annotated <- left_join(de, probe_map, by = c("probe_id" = "PROBEID"))
+write.csv(de_annotated, "analysis/results/GSE34526_limma_annotated.csv", row.names = FALSE)
 
-message("Analysis finished. Review metadata, annotation mapping, diagnostics and limitations.")
-message("This is exploratory research, not a diagnostic model or clinical test.")
+candidate_genes <- de_annotated %>%
+  filter(SYMBOL %in% c("IRS1", "INSR")) %>%
+  arrange(adj.P.Val)
+write.csv(candidate_genes, "analysis/results/IRS1_INSR_candidate_results.csv", row.names = FALSE)
+
+message("Analysis completed. Inspect all outputs and the original study before interpretation.")
+message("Small sample size (3 controls, 7 PCOS) limits statistical power and generalisability.")
+message("This is PCOS vs normal comparison, not a verified insulin-resistance subgroup comparison.")
+message("No diagnostic model or clinical prediction is produced.")

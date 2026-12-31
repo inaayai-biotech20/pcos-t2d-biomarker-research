@@ -102,3 +102,55 @@ Research Interests:
 ---
 
 *This repository documents an academic research project and its future computational biology directions.*
+
+
+## 10. Biomarker Analysis: Genetic and Metabolic Markers
+
+This section explores selected biomarkers relevant to insulin signalling, hormonal regulation and metabolic health in PCOS and Type 2 Diabetes.
+
+### 10.1 Genetic Markers
+
+| Marker | Biological Relevance |
+|---|---|
+| IRS1 | Involved in insulin signalling pathways |
+| INSR | Encodes the insulin receptor |
+| rs2059806 | Genetic variant explored in metabolic research |
+
+### 10.2 Metabolic Biomarkers
+
+**Insulin:** Plays a central role in glucose regulation. Altered insulin sensitivity is an important research area in PCOS and Type 2 Diabetes.
+
+**Glucose:** Blood glucose measurements help assess glucose regulation and metabolic health.
+
+**Insulin Resistance:** Reduced responsiveness to insulin is a shared biological feature investigated in both conditions.
+
+### 10.3 Hormonal Biomarker
+
+**Anti-Müllerian Hormone (AMH):** A hormone associated with ovarian follicular activity and investigated in PCOS research.
+
+### 10.4 Salivary Biomarkers
+
+Potential non-invasive biomarkers explored in the literature include:
+
+- Salivary glucose
+- Salivary amylase
+- Salivary microbial signatures
+
+These markers require further research to establish their clinical usefulness.
+
+### 10.5 Research Perspective
+
+Combining genetic, hormonal and metabolic information may help researchers better understand the biological relationship between PCOS and Type 2 Diabetes.
+
+The biomarkers discussed here are research candidates and should not be interpreted as an independently validated diagnostic panel.
+
+---
+
+## 11. Research Limitations
+
+- Findings depend on the quality and availability of published studies.
+- Biomarker associations do not establish causation.
+- Individual biomarkers may have limitations in clinical interpretation.
+- Further experimental and computational validation is required.
+
+
